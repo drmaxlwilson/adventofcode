@@ -5,10 +5,10 @@ with open('FILENAME') as f:
     dataset = [line.rstrip('\n') for line in dataset]
 
 def part1():
-    True
+    return True
 
 def part2():
-    True
+    return True
 
 t0 = datetime.datetime.now()
 answer = part1()
