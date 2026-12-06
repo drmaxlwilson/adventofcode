@@ -1,8 +1,11 @@
 import datetime
+from functools import cache
+import sys
+
+sys.setrecursionlimit(10000)
 
 possibleanswers = set()
 possibleanswers.add(0)
-MAXDEPTH = 3
 
 def parseinput(thestring):
     commands = thestring.split()
@@ -28,31 +31,39 @@ def parseinput(thestring):
             
 def process(microwavescreen, command, value):
     if command == 0:
-        temp = str(microwavescreen)[:-1]
-        if len(temp) == 0:
-            return 0
+        return microwavescreen//10
+    if command == 1:
+        temp = oct(microwavescreen)[2:]
+        if len(temp) > 4:
+            return microwavescreen
         else:
             return int(temp)
-    if command == 1:
-        return int(oct(microwavescreen)[2:])
     if command == 2:
         if microwavescreen == 0:
             return value
+        elif len(str(microwavescreen)) == 4:
+            return microwavescreen
         else:
             return int(str(microwavescreen)+str(value))
     if command == 3:
         return int(str(microwavescreen).replace(value[0],value[1]))
     if command == 4:
-        return microwavescreen*value
+        temp = microwavescreen*value
+        if len(str(temp)) > 4:
+            return microwavescreen
+        else:
+            return temp
     if command == 5:
         return microwavescreen//value
 
+@cache
 def pressbutton(microwavescreen,depth):
-    print("pressing button", depth, "of", MAXDEPTH)
+    # print("pressing button", depth, "of", MAXDEPTH)
     for button in commanddict.keys():
         microwaveupdate = process(microwavescreen,commanddict[button][0],commanddict[button][1])
-        possibleanswers.add(microwaveupdate)
-        if depth < MAXDEPTH:
+        if microwaveupdate != microwavescreen and microwaveupdate not in possibleanswers:
+            possibleanswers.add(microwaveupdate)
+            # if depth < MAXDEPTH:
             pressbutton(microwaveupdate,depth+1)
 
 
@@ -61,6 +72,7 @@ with open('5.in') as f:
     dataset = [line.rstrip('\n') for line in dataset]
 commanddict = {}
 parseinput(dataset[0])
+# MAXDEPTH = 3
 
 def part1():
     # print("maxdepth now",MAXDEPTH)
@@ -68,18 +80,18 @@ def part1():
     return sum(sorted(possibleanswers))
 
 
-def part2():
-    return True
+# def part2():
+#     return True
 
 t0 = datetime.datetime.now()
 answer = part1()
 print("part 1",answer)
 t1 = datetime.datetime.now()
-answer = part2()
-print("part 2",answer)
-t2 = datetime.datetime.now()
+# answer = part2()
+# print("part 2",answer)
+# t2 = datetime.datetime.now()
 
 td1 = t1-t0
-td2 = t2-t1
+# td2 = t2-t1
 print("Part 1 time: {} ms".format(td1.microseconds/1000))
-print("Part 2 time: {} ms".format(td2.microseconds/1000))
+# print("Part 2 time: {} ms".format(td2.microseconds/1000))
