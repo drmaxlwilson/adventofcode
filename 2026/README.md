@@ -10,7 +10,7 @@
 | 5 | [:star:](https://github.com/drmaxlwilson/adventofcode/commit/ff82e8fbce5962934a8212151cdbb606ef6cf41b) | [:star:](5/5.py) |
 | 6 | [:star:](https://github.com/drmaxlwilson/adventofcode/commit/297d026236b10f116cbef867c99f33eaecd4962d) | [:star:](6/6.py) |
 | 7 | [:star:](7/7.py) | |
-| 8 |  | |
+| 8 | [:star:](8/8.py) | [:star:](8/8.py)|
 | 9 |  | |
 | 10 |  |  |
 | 11 |  |  |
