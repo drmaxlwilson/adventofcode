@@ -25,6 +25,7 @@ def part1():
     return pw[pws-1:pws-1+pwl]
 
 def part2():
+    return True
 
 t0 = datetime.datetime.now()
 answer = part1()
